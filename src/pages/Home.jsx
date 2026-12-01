@@ -12,8 +12,8 @@ export function Home() {
     
 
     return (
-        <div>
-            <div className="w-3/4 mx-auto grid grid-cols-3 gap-1">
+        <div className="p-4">
+            <div className="2xl:w-3/4 mx-auto grid xl:grid-cols-3 md:grid-cols-2 gap-4">
                 {categories && categories.map((categ)=> 
                     <CategoryCard key={categ.id} categorie={categ}/>
                 )}
