@@ -1,17 +1,23 @@
 import { useContext } from "react"
 import { CartContext } from "../context/CartContext"
 import { addToCart } from "../utils"
+import { useState } from "react"
+import { MyMessage } from "./MyMessge"
 
 export function ProductCard({product}) {
     const {refreshCart} = useContext(CartContext)
+    const [message, setMessage] = useState("")
+    const [msgType, setMsgType] = useState("")
 
     const handleAddToCart = async ()=> {
         try {
             const data = await addToCart(product.id, 1)
-
             refreshCart()
+            setMsgType("succes")
+            setMessage("Sikres hozzáadás")
         } catch (error) {
-            console.log(error);
+            setMsgType("error")
+            setMessage("Sikertelen hozzáadás")
         }
     }
 
@@ -31,7 +37,8 @@ export function ProductCard({product}) {
                 <div className="flex justify-end">
                     <button className="p-3 bg-blue-600 rounded-sm text-white" onClick={handleAddToCart}>Kosárba</button>
                 </div>
-            </div>  
+            </div>
+            {message && <MyMessage message={message} setMessage={setMessage} type={msgType}/>}
         </div>
     )
 }

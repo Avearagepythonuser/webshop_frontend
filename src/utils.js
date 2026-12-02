@@ -42,3 +42,23 @@ export const addToCart = async (prodId,qty) => {
         console.log(error);
     }
 }
+
+export const changeCartItem = async (prodId, qty) => {
+    return (await axios.patch(baseUrl + "cart/" + prodId, {qty})).data
+}
+
+export const deleteItemFromCart = async (id) => {
+    return (await axios.delete(baseUrl + "cart/" + id)).data
+}
+
+export const clearCart = async ()=> {
+    return (await axios.delete(baseUrl + "cart/" )).data
+}
+
+export const getTotal = async () => {
+    try {
+        return (await axios.get(baseUrl + "cart/total")).data.totalPrice
+    } catch (error) {
+        console.log(error);
+    }
+}
